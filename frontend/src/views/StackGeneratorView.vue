@@ -352,6 +352,23 @@ function urlHost(value: string): string {
               </span>
             </button>
           </div>
+          <template v-if="category.id === 'email'">
+            <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Set up email authentication with your provider, then send yourself a password reset
+              and check where it lands.
+              <a
+                href="https://hand-delivered.email/"
+                rel="nofollow sponsored noopener noreferrer"
+                target="_blank"
+                class="underline hover:text-primary"
+                >Hand Delivered's deliverability articles</a
+              >
+              cover sender authentication and inbox placement.
+            </p>
+            <p class="mt-2 text-sm text-muted-foreground">
+              I run LinkBunny and added this link through an exchange.
+            </p>
+          </template>
         </div>
       </section>
 
