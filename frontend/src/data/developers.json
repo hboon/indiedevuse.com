@@ -1555,8 +1555,8 @@
       "id": "damon-chen",
       "name": "Damon Chen",
       "avatar": "/avatars/damon-chen.jpg",
-      "bio": "Indie maker building Testimonial, PDF.ai, PDFgen, ConversionOS, and other small SaaS and AI products.",
-      "seoSummary": "Indie maker building Testimonial, PDF.ai, PDFgen, ConversionOS, Mailcheep, QuickyAI, Docsium, and other products with Node.js, MongoDB, Heroku, Versoly, React, Chargebee, Stripe, Firebase, OpenAI, Dub, Feather, and Simple Analytics.",
+      "bio": "Indie maker building Testimonial, PDF.ai, PDFgen, and other small SaaS and AI products.",
+      "seoSummary": "Indie maker building Testimonial, PDF.ai, PDFgen, Mailcheep, QuickyAI, Docsium, and other products with Node.js, MongoDB, Heroku, Versoly, React, Chargebee, Stripe, Firebase, OpenAI, Dub, Feather, and Simple Analytics.",
       "tools": [
         "Node.js",
         "MongoDB",
@@ -1580,7 +1580,7 @@
       "provenance": {
         "sourceType": "owner-curated",
         "confidence": "high",
-        "reviewedAt": "2026-07-07",
+        "reviewedAt": "2026-12-02",
         "sources": [
           {
             "label": "Damon Chen portfolio",
@@ -1597,6 +1597,10 @@
           {
             "label": "Testimonial indie hacking post",
             "url": "https://testimonial.to/resources/one-year-of-indie-hacking-i-have-learned-a-lot"
+          },
+          {
+            "label": "Mailcheep site",
+            "url": "https://mailcheep.com/"
           }
         ],
         "correctionURL": "https://github.com/hboon/indiedevuse.com/pulls",
