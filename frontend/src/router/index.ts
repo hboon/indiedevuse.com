@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from "vue-router"
 import { APP_NAME, APP_SITE } from "@/constants"
 import developersData from "@/data/developers.json"
 import { updateMetaTags } from "@/lib/meta"
+import { lastModifiedDatesByURL } from "@/lib/sitemapLastModified"
 import type { Developer } from "@/types/developer"
 import AboutView from "@/views/AboutView.vue"
 import DeveloperView from "@/views/DeveloperView.vue"
@@ -10,7 +11,10 @@ import HomeView from "@/views/HomeView.vue"
 import StackGeneratorView from "@/views/StackGeneratorView.vue"
 import TechStacksView from "@/views/TechStacksView.vue"
 
+import sitemapXML from "../../public/sitemap.xml?raw"
+
 const developers = developersData.developers as Developer[]
+const lastModifiedDates = lastModifiedDatesByURL(sitemapXML)
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -118,8 +122,11 @@ router.beforeEach((to, from, next) => {
   ]
 
   updateMetaTags(metaTags)
-  updateStructuredData(developer, canonicalURL)
-  const robotsContent = shouldIndexRoute(to.name, developer) ? "index, follow" : "noindex, follow"
+  const isIndexable = shouldIndexRoute(to.name, developer)
+  updateStructuredData(
+    isIndexable ? pageStructuredData(developer, canonicalURL, title, description) : undefined
+  )
+  const robotsContent = isIndexable ? "index, follow" : "noindex, follow"
 
   const existingCanonical = document.querySelector('link[rel="canonical"]')
   if (existingCanonical) {
@@ -200,31 +207,53 @@ function shouldIndexRoute(
   )
 }
 
-function updateStructuredData(developer: Developer | undefined, canonicalURL: string) {
+function pageStructuredData(
+  developer: Developer | undefined,
+  canonicalURL: string,
+  title: string,
+  description: string
+): Record<string, unknown> {
+  const dateModified = lastModifiedDates.get(canonicalURL)
+  if (developer) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      dateModified,
+      mainEntity: {
+        "@type": "Person",
+        name: developer.name,
+        description: developer.seoSummary || developer.bio,
+        url: canonicalURL,
+        image: `${APP_SITE}${developer.avatar}`,
+        sameAs: [developer.link.url, developer.socialMediaLink].filter(Boolean),
+        knowsAbout: developer.tools,
+        homeLocation: developer.location
+          ? { "@type": "Place", name: developer.location }
+          : undefined,
+      },
+    }
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: canonicalURL,
+    dateModified,
+  }
+}
+
+function updateStructuredData(structuredData: Record<string, unknown> | undefined) {
   const existingScript = document.querySelector(
-    'script[type="application/ld+json"][data-seo="profile"]'
+    'script[type="application/ld+json"][data-seo="page"]'
   )
-  if (!developer) {
+  if (!structuredData) {
     existingScript?.remove()
     return
   }
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    mainEntity: {
-      "@type": "Person",
-      name: developer.name,
-      description: developer.seoSummary || developer.bio,
-      url: canonicalURL,
-      image: `${APP_SITE}${developer.avatar}`,
-      sameAs: [developer.link.url, developer.socialMediaLink].filter(Boolean),
-      knowsAbout: developer.tools,
-      homeLocation: developer.location ? { "@type": "Place", name: developer.location } : undefined,
-    },
-  }
   const script = existingScript || document.createElement("script")
   script.setAttribute("type", "application/ld+json")
-  script.setAttribute("data-seo", "profile")
+  script.setAttribute("data-seo", "page")
   script.textContent = JSON.stringify(structuredData)
   if (!existingScript) {
     document.head.appendChild(script)
