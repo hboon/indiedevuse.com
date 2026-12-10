@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from "vue-router"
 import { APP_NAME, APP_SITE } from "@/constants"
 import developersData from "@/data/developers.json"
 import { updateMetaTags } from "@/lib/meta"
+import { pageStructuredData } from "@/lib/pageStructuredData"
 import { lastModifiedDatesByURL } from "@/lib/sitemapLastModified"
 import type { Developer } from "@/types/developer"
 import AboutView from "@/views/AboutView.vue"
@@ -124,7 +125,15 @@ router.beforeEach((to, from, next) => {
   updateMetaTags(metaTags)
   const isIndexable = shouldIndexRoute(to.name, developer)
   updateStructuredData(
-    isIndexable ? pageStructuredData(developer, canonicalURL, title, description) : undefined
+    isIndexable
+      ? pageStructuredData(
+          developer,
+          canonicalURL,
+          title,
+          description,
+          lastModifiedDates.get(canonicalURL)
+        )
+      : undefined
   )
   const robotsContent = isIndexable ? "index, follow" : "noindex, follow"
 
@@ -205,42 +214,6 @@ function shouldIndexRoute(
     routeName === "tech-stacks" ||
     routeName === "stack-generator"
   )
-}
-
-function pageStructuredData(
-  developer: Developer | undefined,
-  canonicalURL: string,
-  title: string,
-  description: string
-): Record<string, unknown> {
-  const dateModified = lastModifiedDates.get(canonicalURL)
-  if (developer) {
-    return {
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      dateModified,
-      mainEntity: {
-        "@type": "Person",
-        name: developer.name,
-        description: developer.seoSummary || developer.bio,
-        url: canonicalURL,
-        image: `${APP_SITE}${developer.avatar}`,
-        sameAs: [developer.link.url, developer.socialMediaLink].filter(Boolean),
-        knowsAbout: developer.tools,
-        homeLocation: developer.location
-          ? { "@type": "Place", name: developer.location }
-          : undefined,
-      },
-    }
-  }
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: title,
-    description,
-    url: canonicalURL,
-    dateModified,
-  }
 }
 
 function updateStructuredData(structuredData: Record<string, unknown> | undefined) {
