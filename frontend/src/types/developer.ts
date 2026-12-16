@@ -16,9 +16,12 @@ export interface DeveloperProfileProvenance {
   avatarSource: string
 }
 
+export type DeveloperEntityType = "Person" | "Organization"
+
 export interface Developer {
   id: string
   name: string
+  entityType?: DeveloperEntityType
   avatar: string
   bio: string
   seoSummary?: string

@@ -9,21 +9,21 @@ export function pageStructuredData(
   dateModified: string | undefined
 ): Record<string, unknown> {
   if (developer) {
+    const isOrganization = developer.entityType === "Organization"
+    const place = developer.location ? { "@type": "Place", name: developer.location } : undefined
     return {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
       dateModified: profileDateModified(dateModified),
       mainEntity: {
-        "@type": "Person",
+        "@type": isOrganization ? "Organization" : "Person",
         name: developer.name,
         description: developer.seoSummary || developer.bio,
         url: canonicalURL,
         image: `${APP_SITE}${developer.avatar}`,
         sameAs: [developer.link.url, developer.socialMediaLink].filter(Boolean),
         knowsAbout: developer.tools,
-        homeLocation: developer.location
-          ? { "@type": "Place", name: developer.location }
-          : undefined,
+        ...(isOrganization ? { location: place } : { homeLocation: place }),
       },
     }
   }

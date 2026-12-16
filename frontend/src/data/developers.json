@@ -399,6 +399,7 @@
     {
       "id": "gripfastgameworks",
       "name": "Grip Fast Gameworks",
+      "entityType": "Organization",
       "avatar": "/avatars/gfgw.jpg",
       "bio": "Making games with Godot and Open Source tooling.",
       "tools": [

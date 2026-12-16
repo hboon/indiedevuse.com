@@ -46,6 +46,28 @@ describe("ProfilePage dateModified", () => {
     expect(result.mainEntity.name).toBe(developer.name)
   })
 
+  test("describes an organization profile as an Organization with its location", () => {
+    const studio = (developersData.developers as Developer[]).find(
+      (item) => item.id === "gripfastgameworks"
+    )!
+    const result = JSON.parse(
+      JSON.stringify(
+        pageStructuredData(
+          studio,
+          "https://indiedevuse.com/developer/gripfastgameworks",
+          "",
+          "",
+          undefined
+        )
+      )
+    )
+    expect(result["@type"]).toBe("ProfilePage")
+    expect(result.mainEntity["@type"]).toBe("Organization")
+    expect(result.mainEntity.location).toEqual({ "@type": "Place", name: studio.location })
+    expect(result.mainEntity).not.toHaveProperty("homeLocation")
+    expect(renderedProfile(undefined).mainEntity).toHaveProperty("homeLocation")
+  })
+
   test("does not change date-only WebPage metadata", () => {
     const result = pageStructuredData(
       undefined,
