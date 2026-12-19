@@ -24,7 +24,7 @@ const topTools = computed(() => {
     .slice(0, 12)
 })
 
-const deploymentTools = computed(() => {
+const deploymentProfiles = computed(() => {
   const deploymentToolNames = new Set([
     "aws",
     "aws cdk",
@@ -38,13 +38,20 @@ const deploymentTools = computed(() => {
     "supabase",
     "vercel",
   ])
+  return developers
+    .map(({ id, name, tools }) => ({
+      id,
+      name,
+      tools: tools.filter((tool) => deploymentToolNames.has(tool.toLowerCase())),
+    }))
+    .filter((profile) => profile.tools.length > 0)
+})
+
+const deploymentTools = computed(() => {
   const toolCounts = new Map<string, { name: string; count: number }>()
-  for (const developer of developers) {
+  for (const developer of deploymentProfiles.value) {
     for (const tool of developer.tools) {
       const key = tool.toLowerCase()
-      if (!deploymentToolNames.has(key)) {
-        continue
-      }
       const existingTool = toolCounts.get(key)
       toolCounts.set(key, {
         name: existingTool?.name || tool,
@@ -54,18 +61,6 @@ const deploymentTools = computed(() => {
   }
   return [...toolCounts.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
 })
-
-const deploymentProfiles = computed(() =>
-  developers
-    .filter((developer) =>
-      developer.tools.some((tool) =>
-        deploymentTools.value.some(
-          (deploymentTool) => deploymentTool.name.toLowerCase() === tool.toLowerCase()
-        )
-      )
-    )
-    .slice(0, 6)
-)
 
 const profileGroups = computed(() => [
   {
@@ -158,14 +153,14 @@ onMounted(() => {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
         <RouterLink
-          v-for="developer in deploymentProfiles"
+          v-for="developer in deploymentProfiles.slice(0, 6)"
           :key="developer.id"
           :to="`/developer/${developer.id}`"
           class="border rounded-lg p-5 bg-card hover:border-primary/50 hover:shadow-md transition-all"
         >
           <div class="font-semibold text-lg">{{ developer.name }}</div>
           <div class="text-sm text-muted-foreground mt-2">
-            {{ developer.tools.slice(0, 6).join(", ") }}
+            {{ developer.tools.join(", ") }}
           </div>
         </RouterLink>
       </div>
