@@ -142,6 +142,16 @@ onMounted(() => {
           </a>
           includes PostgreSQL, Stripe billing, and Kamal deployment on Hetzner.
         </p>
+        <p class="text-muted-foreground leading-relaxed mt-4">
+          You can also build the landing page separately from the app.
+          <a href="https://danielgarrido.ar/" rel="nofollow" class="underline hover:text-primary"
+            >Daniel Garrido</a
+          >, a full stack developer in Buenos Aires, built posteos.ar with NestJS, PostgreSQL, and
+          React, and hosts its Astro landing page on Cloudflare. The project notes are in Spanish.
+        </p>
+        <p class="mt-2 text-sm text-muted-foreground">
+          I run LinkBunny and added the link to Daniel's site through an exchange.
+        </p>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
         <div v-for="tool in deploymentTools" :key="tool.name" class="border rounded-lg p-4 bg-card">
