@@ -225,6 +225,9 @@ services:
         source: /developer/jack-ellis
         destination: /index-developer-jack-ellis.html
       - type: rewrite
+        source: /developer/anriku
+        destination: /index-developer-anriku.html
+      - type: rewrite
         source: /developer/*
         destination: /index-default.html
       - type: rewrite

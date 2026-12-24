@@ -3249,6 +3249,49 @@
         "correctionURL": "https://github.com/hboon/indiedevuse.com/pulls",
         "avatarSource": "GitHub profile photo: https://github.com/JackEllis.png?size=512"
       }
+    },
+    {
+      "id": "anriku",
+      "name": "Anriku",
+      "entityType": "Organization",
+      "avatar": "/avatars/anriku.svg",
+      "bio": "We look after Google Cloud for small and midsize businesses so they can Keep Moving. The clouds on our homepage run on WebGPU.",
+      "tools": [
+        "Google Cloud",
+        "BigQuery",
+        "Pulumi",
+        "TypeScript",
+        "WebGPU",
+        "WGSL",
+        "Bun",
+        "Nix",
+        "GitHub Actions",
+        "npm",
+        "GitHub Pages"
+      ],
+      "link": {
+        "url": "https://anriku.com",
+        "text": "Anriku Ventures OÜ"
+      },
+      "socialMediaLink": "https://github.com/anriku-ventures",
+      "location": "Estonia",
+      "provenance": {
+        "sourceType": "self-submitted",
+        "confidence": "self-reported",
+        "reviewedAt": "2026-12-22",
+        "sources": [
+          {
+            "label": "Anriku",
+            "url": "https://anriku.com"
+          },
+          {
+            "label": "WebGPU storm clouds",
+            "url": "https://github.com/anriku-ventures/webgpu-storm-clouds"
+          }
+        ],
+        "correctionURL": "https://github.com/hboon/indiedevuse.com/pulls",
+        "avatarSource": "Anriku’s own logo, submitted by its founder"
+      }
     }
   ]
 }
